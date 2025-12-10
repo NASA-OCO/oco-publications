@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="">
+	<title>Completed Highlights | Publications</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+	% include(menuFile)
+	<!-- keep everything in a fixed width container -->
+	<div class="container">
+		<div class="main-wrapper">
+            <br/>
+			<h3>Completed Highlights</h3>
+			<br/>
+			<br/>
+			The below highlights are completed.  Click on the highlight slide link to view each publication's highlight slide.
+			</p>
+			<hr />
+			%if message != None:
+                <h4>{{message}}</h4>
+            %else:
+                <table cellpadding="10" cellspacing="10" width="100%">
+                    <tbody>
+                        %for thisEntry in pRow:
+                        <tr>
+                            <td>
+                                <table cellpadding="10" cellspacing="10" width="100%">
+                                    <tbody>
+                                        <tr colspan="2">
+                                            <td><br/></td>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="2"><h4>{{thisEntry['title']}}</h4></th>
+                                        </tr>
+                                        <tr>
+                                            <td width="20%">Authors:</td>
+                                            <td>{{thisEntry['authors']}}</td>                        
+                                        </tr>
+                                        <tr>
+                                            <td>Journal:</td>
+                                            <td>{{thisEntry['jName']}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>DOI:</td>
+                                            <td><a href="https://dx.doi.org/{{thisEntry['doi']}}">{{thisEntry['doi']}}</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Year:</td>
+                                            <td>{{thisEntry['year']}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Highlight Slide:</td>
+                                            <td><a href="slides/{{thisEntry['filename']}}">{{thisEntry['filename']}}</a></td>
+                                        </tr>
+                                        <tr colspan="2">
+                                            <td><br/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                            <td>
+                                <table cellpadding="10" cellspacing="10" width="100%" class="highlightsidebox">
+                                    <tbody>
+                                        <tr>
+                                            <td class="highlightsideboxlayout">
+                                                <br/>
+                                                <h4>Rank</h4>
+                                                <br/>
+                                                %if thisEntry['ranking'] == 1: 
+                                                    <input name="ranking" title="ranking" id="ranking" type="text" width="10" disabled="disabled" value="Definitely Highlight">
+                                                %elif thisEntry['ranking'] == 2:
+                                                    <input name="ranking" title="ranking" id="ranking" type="text" width="10" disabled="disabled" value="Maybe Highlight">
+                                                %end
+                                                <br/>
+                                                <br/>
+                                                <br/>
+                                                <h4>Assignee</h4>
+                                                <br/>                                                    
+                                                <input name="assignee" title="assignee" id="assignee" type="text" width="10" disabled="disabled" value="{{thisEntry['assignee']}}">
+                                                <br/>
+                                                <br/>
+                                                <br/>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><hr/></td>
+                        </tr>
+                        %end
+                    </tbody>
+                </table>
+            %end
+	  </div>
+	</div>
+	<hr/>
+	% include(footerFile)
+</body>
+</html>

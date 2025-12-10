@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="">
+	<title>Update a Publication | Publications</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+
+<body>
+	% include(menuFile)
+	<!-- keep everything in a fixed width container -->
+	<div class="container">
+		<div class="main-wrapper">
+			<br/>
+			<h3>Update a Publication</h3>
+			<br/>
+			<br/>
+			Please find the publication you would like to update and click the "UPDATE CITATION" link.
+			<br/>
+			<br/>
+			<form method="POST" action="/update-list" name="filter by year">
+				<label for="filterYear">Filter publications by year</label>
+				<select id="filterYear" tabindex="1" name="filterYear" id="filterYear" title="filterYear">
+					%if filterYear:
+						<option value="all"></option>
+						%for thisYear in years:
+							%if str(thisYear['year']) == str(filterYear[0]):
+								<option value="{{thisYear['year']}}" SELECTED>{{thisYear['year']}}</option>
+							%else:
+								<option value="{{thisYear['year']}}">{{thisYear['year']}}</option>
+							%end
+						%end
+					%else:
+						<option value="all" SELECTED></option>
+						%for thisYear in years:
+							<option value="{{thisYear['year']}}">{{thisYear['year']}}</option>
+						%end
+					%end
+				</select>
+				&nbsp;&nbsp;&nbsp;&nbsp;
+				<button type="submit" class="btn btn-primary" value="submit" tabindex="2">FILTER</button>
+			</form>
+			</p>
+			<hr />
+			%for thisYear in info:
+				<br />
+				<br />
+				<h4>{{thisYear}}</h4>
+				<ol>
+				%for thisEntry in info[thisYear]:
+					<li>{{thisEntry['authors']}}, "{{thisEntry['title']}}," {{thisEntry['jName']}}, 
+						%if thisEntry['volume'] != None:
+							{{thisEntry['volume']}},
+						%end
+						%if thisEntry['number'] != None:
+							{{thisEntry['number']}}, 
+						%end
+						%if thisEntry['pages'] != None:
+							{{thisEntry['pages']}}, 
+						%end
+						%if thisEntry['doi'] != None:
+							doi:{{thisEntry['doi']}}, 
+						%end
+						%if thisEntry['statusDescription'] == 'published' and thisEntry['year'] != None and thisEntry['doi'] != None:
+							{{thisEntry['year']}}.  <a href="https://dx.doi.org/{{thisEntry['doi']}}">reprint</a>
+						%end
+						%if thisEntry['statusDescription'] == 'in press' and thisEntry['doi']:
+							in press.  <a href="https://dx.doi.org/{{thisEntry['doi']}}">preprint</a>
+						%end
+						%if thisEntry['statusDescription'] == 'in review':
+							in review.
+						%end
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<a href="update/{{thisEntry['pID']}}">UPDATE CITATION</a>]
+					</li>
+				%end
+				</ol>
+			%end
+	  </div>
+	</div>
+	<hr/>
+	% include(footerFile)
+</body>
+</html>

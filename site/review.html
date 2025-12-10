@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <title>Publication Review | Publications</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    % include(menuFile)
+    <!-- keep everything in a fixed width container -->
+    <div class="container">
+        <div class="main-wrapper">
+            <br />
+            <h3>Publication Review</h3>
+            <br />
+            <br />
+            The below are publications waiting to be reviewed.
+            </p>
+            <hr />
+            %if message != None:
+              {{message}}
+            %if needLink == 1:
+            <br />
+            <a href="/review">&gt; Back to Review page</a>
+            %end
+            %else:
+            <form method=POST name="review publication" action="/review">
+                <table cellpadding="10" cellspacing="10" width="100%">
+                    <tbody>
+                        %for thisEntry in pRow:
+                        <tr>
+                            <td>
+                                <table cellpadding="10" cellspacing="10" width="100%">
+                                    <tbody>
+                                        <tr>
+                                            <td width="80%" class="assignmainboxlayout">
+                                                <h4>{{thisEntry['title']}}</h4>
+                                                <br />
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td width="10%" class="assigncontentlayout">
+                                                                Authors: 
+                                                            </td>
+                                                            <td width="80%" class="assigncontentlayout">
+                                                                {{thisEntry['authors']}}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="assigncontentlayout">
+                                                                Journal: 
+                                                            </td>
+                                                            <td class="assigncontentlayout">
+                                                                {{thisEntry['journal']}}
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="assigncontentlayout">
+                                                                Link: 
+                                                            </td>
+                                                            <td class="assigncontentlayout">
+                                                                <a href="{{thisEntry['link']}}">View Publication</a>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <td width="90%" class="assignsideboxlayout">
+                                                %if thisEntry['reviewStatus'] == 'unassigned':
+                                                <input type="radio" name="{{thisEntry['nID']}}-disposition"
+                                                    id="disposition" value="{{thisEntry['nID']}}-valid"><label
+                                                    for="disposition">APPROVE</label><br />
+                                                <input type="radio" name="{{thisEntry['nID']}}-disposition"
+                                                    id="disposition" value="{{thisEntry['nID']}}-rejected"><label
+                                                    for="disposition">REJECT</label>
+                                                <br />
+                                                <br />
+                                                <label for="comments">Comments to Curator</label>
+                                                <br />
+                                                <textarea cols="25" rows="4" id="comments" name="{{thisEntry['nID']}}-comments"></textarea>
+                                                %end
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">
+                                                <hr />
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        %end
+                    </tbody>
+                </table>
+                <br />
+                <input type="hidden" name="nIDs" value="{{nIDs}}">
+                <button type="submit" class="btn btn-primary">SUBMIT</button>
+            </form>
+            %end
+        </div>
+    </div>
+    <hr />
+    % include(footerFile)
+</body>
+
+</html>

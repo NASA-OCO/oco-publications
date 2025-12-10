@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="">
+	<title>Pending Highlights | Publications</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="/js/validate-pending.js" type="text/javascript" charset="utf-8"></script>      
+</head>
+<body>
+	% include(menuFile)
+	<!-- keep everything in a fixed width container -->
+	<div class="container">
+		<div class="main-wrapper">
+            <br/>
+			<h3>Pending Highlights</h3>
+			<br/>
+			<br/>
+			The below highlights are waiting to be assigned. Selecting "Definitely Highlight" or "Maybe Highlight" will send an email to the assignee, asking them to create and upload a highlight slide.  Selecting "Do Not Highlight" will send the publication to the Graveyard -- you do not need to list an assignee.
+			</p>
+			<hr />
+			%if message != None:
+                <h4>{{message}}</h4>
+            %else:
+                <form method=POST name="update rankings" action="/highlights-pending" onsubmit='return val_form(this);'>
+                <table cellpadding="10" cellspacing="10" width="100%">
+                    <tbody>
+                        %for thisEntry in pRow:
+                        <tr>
+                            <td>
+                                <table cellpadding="10" cellspacing="10" width="100%">
+                                    <tbody>
+                                        <tr colspan="2">
+                                            <td><br/></td>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="2"><h4>{{thisEntry['title']}}</h4></th>
+                                        </tr>
+                                        <tr>
+                                            <td width="20%">Authors:</td>
+                                            <td>{{thisEntry['authors']}}</td>                        
+                                        </tr>
+                                        <tr>
+                                            <td>Journal:</td>
+                                            <td>{{thisEntry['jName']}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>DOI:</td>
+                                            <td><a href="https://dx.doi.org/{{thisEntry['doi']}}">{{thisEntry['doi']}}</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Year:</td>
+                                            <td>{{thisEntry['year']}}</td>
+                                        </tr>
+                                        <tr colspan="2">
+                                            <td><br/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                            <td>
+                                <table cellpadding="10" cellspacing="10" width="100%" class="highlightsidebox">
+                                    <tbody>
+                                        <tr>
+                                            <td class="highlightsideboxlayout">
+                                                <br/>
+                                                <h4><label for="rank">Rank</label></h4>
+                                                <br/>
+                                                <select id="rank" tabindex="1" name="rank"  title="rank">
+                                                    <option></option>
+                                                    <option value="1">Definitely Highlight</option>
+                                                    <option value="2">Maybe Highlight</option>
+                                                    <option value="3">Do Not Highlight</option>
+                                                </select>
+                                                <br/>
+                                                <br/>
+                                                <br/>
+                                                <h4><label for="assignee">Assignee</label></h4>
+                                                <br/>
+                                                <select id="assignee" tabindex="2" name="assignee"  title="assignee">
+                                                    <option></option>
+                                                    %for thisContact in cRow:
+                                                        <option value="{{thisContact['cID']}}">{{thisContact['name']}}</option>
+                                                    %end
+                                                </select> 
+                                                <input type="hidden" name="pID" id="pID" value="{{thisEntry['pID']}}" />
+                                                <input type="hidden" name="title" id="title" value="{{thisEntry['title']}}" />
+                                                <input type="hidden" name="doi" id="doi" value="{{thisEntry['doi']}}" />
+                                                <br/>
+                                                <br/>
+                                                <br/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><hr/></td>
+                        </tr>
+                        %end
+                        <tr>
+                            <td colspan="2"><br/><br/><button type="submit" class="btn btn-primary assign" tabindex="3">ASSIGN HIGHLIGHTS</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                </form>
+            %end
+	  </div>
+	</div>
+	<hr/>
+	% include(footerFile)
+</body>
+</html>

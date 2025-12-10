@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="">
+	<title>In-Progress Highlights | Publications</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+	% include(menuFile)
+	<!-- keep everything in a fixed width container -->
+	<div class="container">
+		<div class="main-wrapper">
+            <br/>
+			<h3>In-Progress Highlights</h3>
+			<br/>
+			<br/>
+			The below highlights are in-progess and are a awaiting slide upload.
+            <br/>
+            <a href="https://link-to-example-template.com/template.pptx">slide template</a> (PPTX)
+			</p>
+			<hr />
+			%if message != None:
+                <h4>{{message}}</h4>
+            %else:
+                <table cellpadding="10" cellspacing="10" width="100%">
+                    <tbody>
+                        %for thisEntry in pRow:
+                        <tr>
+                            <td>
+                                <table cellpadding="10" cellspacing="10" width="100%">
+                                    <tbody>
+                                        <tr colspan="2">
+                                            <td><br/></td>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="2"><h4>{{thisEntry['title']}}</h4></th>
+                                        </tr>
+                                        <tr>
+                                            <td width="20%">Authors:</td>
+                                            <td>{{thisEntry['authors']}}</td>                        
+                                        </tr>
+                                        <tr>
+                                            <td>Journal:</td>
+                                            <td>{{thisEntry['jName']}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>DOI:</td>
+                                            <td><a href="https://dx.doi.org/{{thisEntry['doi']}}">{{thisEntry['doi']}}</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Year:</td>
+                                            <td>{{thisEntry['year']}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><label for="slidefile">Upload Highlight Slide:</label></td>
+                                            <td>
+                                                <form method="POST" enctype="multipart/form-data" name="add highlight slide" action="/highlights-inprogress">
+                                                    <input type="file" id="slidefile" name="slidefile" title="slidefile" class="btn btn-primary" tabindex="1">
+                                                    <input type="hidden" name="pID" value="{{thisEntry['pID']}}">
+                                                    <input type="hidden" name="action" value="submit-slide">
+                                                    &nbsp;&nbsp;&nbsp;
+                                                    <button type="submit" name="submit slide" value="SUBMIT SLIDE" class="btn btn-primary" tabindex="2">SUBMIT SLIDE</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                        <tr colspan="2">
+                                            <td><br/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                            <td>
+                                <form method=POST name="send to graveyard" action="/highlights-inprogress">
+                                    <table cellpadding="10" cellspacing="10" width="100%" class="highlightsidebox">
+                                        <tbody>
+                                            <tr>
+                                                <td class="highlightsideboxlayout">
+                                                    <br/>
+                                                    <h4><label for="ranking">Rank</label></h4>
+                                                    <br/>
+                                                    %if thisEntry['ranking'] == 1: 
+                                                        <input name="ranking" title="ranking" id="ranking" type="text" width="10" disabled="disabled" value="Definitely Highlight">
+                                                    %elif thisEntry['ranking'] == 2:
+                                                        <input name="ranking" title="ranking" id="ranking" type="text" width="10" disabled="disabled" value="Maybe Highlight">
+                                                    %end
+                                                    <br/>
+                                                    <br/>
+                                                    <br/>
+                                                    <h4><label for="assignee">Assignee</label></h4>
+                                                    <br/>          
+                                                    <input name="assignee" title="assignee" id="assignee" type="text" width="10" disabled="disabled" value="{{thisEntry['assignee']}}">
+                                                    <br/>
+                                                    <br/>
+                                                    <br/>
+                                                    <input type="hidden" value="{{thisEntry['pID']}}" name="pID" id="pID">
+                                                    <input type="hidden" name="action" value="send-to-graveyard">
+                                                    <button type="submit" class="btn btn-primary" tablindex="3">SEND TO GRAVEYARD</button> 
+                                                    <br/>
+                                                    <br/>
+                                                    <br/>
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><hr/></td>
+                        </tr>
+                        %end
+                    </tbody>
+                </table>
+            %end
+	  </div>
+	</div>
+	<hr/>
+	% include(footerFile)
+</body>
+</html>

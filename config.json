@@ -1,0 +1,10 @@
+{
+  "dbuser": "",
+  "dbpass": "",
+  "dbhost": "",
+  "dbname": "",
+  "webhost": "",
+  "webport": 8080,
+  "certFile": "",
+  "keyFile": ""
+}
