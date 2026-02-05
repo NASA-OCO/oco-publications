@@ -17,7 +17,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.17662385
     description: DOI of v2.0 of the software
-repository-code: 'https://github.com/NASA-OCO2/oco-publications'
+repository-code: 'https://github.com/NASA-OCO/oco-publications'
 abstract: "The OCO Publications Tool gathers, ingests, organizes, reports, and highlights publications related to the OCO missions. This software can be used for any subject matter, as it does not have to be limited to a specific project, misison, or topic.\_"
 keywords:
   - OCO-2
